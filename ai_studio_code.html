@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina | Modern E-commerce</title>
+    <!-- Modern Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #111111;
+            --accent: #d4af37; /* Luxury Gold */
+            --glass: rgba(255, 255, 255, 0.7);
+            --bg: #f8f9fa;
+            --text: #333;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+        /* --- Header & Navigation --- */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: var(--glass); backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        nav {
+            max-width: 1200px; margin: auto; padding: 1.5rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { font-size: 1.5rem; font-weight: 600; letter-spacing: 2px; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--primary); font-weight: 400; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+        .cart-icon { cursor: pointer; position: relative; }
+        .cart-count { position: absolute; top: -10px; right: -10px; background: var(--accent); color: white; border-radius: 50%; padding: 2px 6px; font-size: 0.7rem; }
+
+        /* --- Hero Section --- */
+        #home {
+            height: 90vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; background: linear-gradient(135deg, #eee 0%, #fff 100%);
+            padding: 2rem;
+        }
+        .hero-content h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 300; line-height: 1.1; margin-bottom: 1.5rem; }
+        .cta-btn {
+            background: var(--primary); color: white; padding: 1rem 2.5rem;
+            border: none; border-radius: 50px; cursor: pointer; transition: 0.4s; text-decoration: none;
+        }
+        .cta-btn:hover { background: var(--accent); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+
+        /* --- Services/Products Section --- */
+        section { padding: 5rem 1.5rem; max-width: 1200px; margin: auto; }
+        .section-title { text-align: center; margin-bottom: 3rem; font-size: 2rem; font-weight: 300; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        
+        .card {
+            background: white; padding: 1.5rem; border-radius: 15px; 
+            transition: 0.3s; border: 1px solid #eee; text-align: center;
+        }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+        .card img { width: 100%; border-radius: 10px; margin-bottom: 1rem; }
+        .price { color: var(--accent); font-weight: 600; display: block; margin: 1rem 0; }
+
+        /* --- Testimonials (Experience-First) --- */
+        .testimonials { background: #fff; border-radius: 20px; padding: 3rem; margin-top: 4rem; }
+        .testimonial-card { font-style: italic; color: #555; }
+        .client-name { display: block; margin-top: 1rem; font-weight: 600; color: var(--primary); font-style: normal; }
+
+        /* --- Contact Form (Glassmorphism) --- */
+        .contact-container {
+            background: rgba(255, 255, 255, 0.4); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5); padding: 3rem; border-radius: 20px;
+            max-width: 600px; margin: auto;
+        }
+        .contact-container input, .contact-container textarea {
+            width: 100%; padding: 1rem; margin-bottom: 1rem; border-radius: 8px;
+            border: 1px solid #ddd; background: rgba(255,255,255,0.8);
+        }
+
+        /* --- Shopping Cart Sidebar --- */
+        #cart-sidebar {
+            position: fixed; right: -400px; top: 0; width: 350px; height: 100%;
+            background: white; z-index: 2000; transition: 0.4s; padding: 2rem;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+        }
+        #cart-sidebar.active { right: 0; }
+        .cart-item { display: flex; justify-content: space-between; margin-bottom: 1rem; border-bottom: 1px solid #eee; padding-bottom: 0.5rem; }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Standard in 2026: Mobile uses a thumb-friendly bottom nav or overlay */
+            .hero-content h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">LUMINA</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Products</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒 <span class="cart-count" id="cart-count">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <div id="home">
+        <div class="hero-content">
+            <h1>Elegance in <br>Every Detail.</h1>
+            <p style="margin-bottom: 2rem; color: #666;">Curated collections for the modern lifestyle.</p>
+            <a href="#services" class="cta-btn">Shop Collection</a>
+        </div>
+    </div>
+
+    <section id="services">
+        <h2 class="section-title">New Arrivals</h2>
+        <div class="grid">
+            <div class="card">
+                <div style="height: 200px; background: #eee; margin-bottom: 1rem; border-radius: 10px;"></div>
+                <h3>Minimalist Watch</h3>
+                <span class="price">$199.00</span>
+                <button class="cta-btn" onclick="addToCart('Minimalist Watch', 199)">Add to Cart</button>
+            </div>
+            <div class="card">
+                <div style="height: 200px; background: #ddd; margin-bottom: 1rem; border-radius: 10px;"></div>
+                <h3>Silk Scarf</h3>
+                <span class="price">$85.00</span>
+                <button class="cta-btn" onclick="addToCart('Silk Scarf', 85)">Add to Cart</button>
+            </div>
+            <div class="card">
+                <div style="height: 200px; background: #eee; margin-bottom: 1rem; border-radius: 10px;"></div>
+                <h3>Leather Wallet</h3>
+                <span class="price">$120.00</span>
+                <button class="cta-btn" onclick="addToCart('Leather Wallet', 120)">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" style="background: #fff; text-align: center;">
+        <h2 class="section-title">Our Story</h2>
+        <p style="max-width: 800px; margin: auto; color: #666;">
+            Founded in 2024, Lumina is dedicated to bringing timeless design to the digital age. 
+            We believe that quality is the only sustainable trend. Every piece in our collection 
+            is ethically sourced and built to last.
+        </p>
+    </section>
+
+    <section id="testimonials">
+        <div class="testimonials">
+            <h2 class="section-title">Client Feedback</h2>
+            <div class="grid">
+                <div class="testimonial-card">
+                    "The quality is unmatched. I received my order in 2 days and the packaging was beautiful."
+                    <span class="client-name">— Sarah J., New York</span>
+                </div>
+                <div class="testimonial-card">
+                    "Finally, a brand that cares about sustainability as much as style. Love my new watch!"
+                    <span class="client-name">— Marcus T., London</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-container">
+            <form id="contactForm">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea rows="5" placeholder="Your Message" required></textarea>
+                <button type="submit" class="cta-btn" style="width: 100%;">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <div id="cart-sidebar">
+        <h3>Your Cart</h3>
+        <hr style="margin: 1rem 0;">
+        <div id="cart-items"></div>
+        <div style="margin-top: 2rem;">
+            <strong>Total: $<span id="total-price">0</span></strong>
+            <button class="cta-btn" style="width: 100%; margin-top: 1rem;" onclick="alert('Proceeding to Checkout!')">Checkout</button>
+            <button class="cta-btn" style="width: 100%; margin-top: 0.5rem; background: #666;" onclick="toggleCart()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Shopping Cart Logic
+        let cart = [];
+        let total = 0;
+
+        function addToCart(name, price) {
+            cart.push({name, price});
+            updateCart();
+            // Modern feedback effect
+            const btn = event.target;
+            btn.innerText = "Added!";
+            setTimeout(() => btn.innerText = "Add to Cart", 1000);
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const totalPrice = document.getElementById('total-price');
+            
+            cartItems.innerHTML = '';
+            total = 0;
+            
+            cart.forEach((item, index) => {
+                total += item.price;
+                cartItems.innerHTML += `
+                    <div class="cart-item">
+                        <span>${item.name}</span>
+                        <span>$${item.price}</span>
+                    </div>
+                `;
+            });
+            
+            cartCount.innerText = cart.length;
+            totalPrice.innerText = total;
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('active');
+        }
+
+        // Form Validation
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you! Your message has been sent.');
+            e.target.reset();
+        });
+
+        // Smooth Scroll for Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
